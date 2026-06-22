@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemoCarte - Jeu de memoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <span class="navbar-logo">MemoCarte_</span>
+    <a class="navbar-back" href="https://seg3525-portfolio.vercel.app/#case-studies">
+      &larr; Portfolio
+    </a>
+  </nav>
+
+  <!-- SETUP SCREEN -->
+  <main class="screen" id="screen-setup">
+    <p class="eyebrow">SEG3525 / Devoir 3</p>
+    <h1 class="setup-title">Jeu de memoire</h1>
+    <p class="setup-desc">
+      Retrouvez toutes les paires cachees avant la fin du chronometre.
+      Moins de coups et plus de vitesse signifient un meilleur score.
+    </p>
+
+    <section class="setup-section">
+      <p class="setup-label">Niveau</p>
+      <div class="option-group" id="level-options">
+        <button class="option-btn option-btn--selected" data-level="debutant">
+          <span class="option-icon">🌱</span>
+          <span class="option-name">Debutant</span>
+          <span class="option-detail">4x4 &bull; 120s</span>
+        </button>
+        <button class="option-btn" data-level="avance">
+          <span class="option-icon">🔥</span>
+          <span class="option-name">Avance</span>
+          <span class="option-detail">6x6 &bull; 180s</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="setup-section">
+      <p class="setup-label">Theme des cartes</p>
+      <div class="option-group" id="theme-options">
+        <button class="option-btn option-btn--selected" data-theme="animaux">
+          <span class="option-icon">🐾</span>
+          <span class="option-name">Animaux</span>
+          <span class="option-detail">🐶 🐱 🐻 🦊</span>
+        </button>
+        <button class="option-btn" data-theme="nature">
+          <span class="option-icon">🌿</span>
+          <span class="option-name">Nature</span>
+          <span class="option-detail">🌸 🌊 🌈 🍄</span>
+        </button>
+        <button class="option-btn" data-theme="espace">
+          <span class="option-icon">🚀</span>
+          <span class="option-name">Espace</span>
+          <span class="option-detail">🚀 🌕 ⭐ 🪐</span>
+        </button>
+      </div>
+    </section>
+
+    <button class="start-btn" id="start-btn">Commencer le jeu</button>
+  </main>
+
+  <!-- GAME SCREEN -->
+  <main class="screen hidden" id="screen-game">
+    <div class="toast hidden" id="toast"></div>
+
+    <div class="game-header">
+      <div class="game-meta">
+        <span class="level-badge" id="level-badge"></span>
+        <span class="theme-label" id="theme-label"></span>
+      </div>
+      <div class="game-stats">
+        <div class="stat">
+          <span class="stat-value" id="stat-time">2:00</span>
+          <span class="stat-label">Temps</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value stat-value--accent" id="stat-pairs">0/8</span>
+          <span class="stat-label">Paires</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="stat-moves">0</span>
+          <span class="stat-label">Coups</span>
+        </div>
+      </div>
+      <div class="game-controls">
+        <button class="ctrl-btn" id="menu-btn">Menu</button>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="card-grid" id="card-grid"></div>
+  </main>
+
+  <!-- WIN SCREEN -->
+  <main class="screen hidden" id="screen-win">
+    <div class="end-badge">🎉</div>
+    <h2 class="end-title end-title--win">Felicitations !</h2>
+    <p class="end-subtitle">Toutes les paires ont ete trouvees.</p>
+    <div class="end-stats">
+      <div class="end-stat">
+        <span class="end-stat-value" id="win-moves">0</span>
+        <span class="end-stat-label">Coups</span>
+      </div>
+      <div class="end-stat">
+        <span class="end-stat-value" id="win-time">0:00</span>
+        <span class="end-stat-label">Temps</span>
+      </div>
+      <div class="end-stat">
+        <span class="end-stat-value end-stat-value--accent" id="win-score">0</span>
+        <span class="end-stat-label">Score</span>
+      </div>
+    </div>
+    <div class="end-actions">
+      <button class="end-btn end-btn--primary" id="win-replay-btn">Rejouer</button>
+      <button class="end-btn end-btn--secondary" id="win-menu-btn">Changer les parametres</button>
+    </div>
+  </main>
+
+  <!-- GAME OVER SCREEN -->
+  <main class="screen hidden" id="screen-gameover">
+    <div class="end-badge">⏱️</div>
+    <h2 class="end-title end-title--over">Temps ecoule !</h2>
+    <p class="end-subtitle" id="over-subtitle"></p>
+    <div class="end-stats">
+      <div class="end-stat">
+        <span class="end-stat-value end-stat-value--over" id="over-found">0</span>
+        <span class="end-stat-label">Paires trouvees</span>
+      </div>
+      <div class="end-stat">
+        <span class="end-stat-value" id="over-missed">0</span>
+        <span class="end-stat-label">Manquees</span>
+      </div>
+      <div class="end-stat">
+        <span class="end-stat-value" id="over-moves">0</span>
+        <span class="end-stat-label">Coups</span>
+      </div>
+    </div>
+    <div class="end-actions">
+      <button class="end-btn end-btn--primary" id="over-replay-btn">Reessayer</button>
+      <button class="end-btn end-btn--secondary" id="over-menu-btn">Changer les parametres</button>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+
+</html>
